@@ -112,12 +112,12 @@ button {
 }
 
 .quick-select button {
-  background: #f0f0f0;
-  color: #444;
+  background: #b8d4f5;
+  color: #1a5a9e;
 }
 
 .quick-select button:hover {
-  background: #ddd;
+  background: #9bc0f0;
 }
 
 /* ============================================================

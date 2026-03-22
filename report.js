@@ -186,6 +186,12 @@ function getMonthStart() {
   return toDateString(d);
 }
 
+function getMonthEnd() {
+  const d = new Date();
+  d.setMonth(d.getMonth() + 1, 0);
+  return toDateString(d);
+}
+
 // ============================================================
 // イベント設定
 // ============================================================
@@ -221,7 +227,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('monthBtn').addEventListener('click', () => {
     fromInput.value = getMonthStart();
-    toInput.value = getToday();
+    toInput.value = getMonthEnd();
     applyFilter.click();
   });
 
