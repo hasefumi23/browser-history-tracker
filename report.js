@@ -170,6 +170,13 @@ function getWeekStart() {
   return toDateString(d);
 }
 
+function getWeekEnd() {
+  const d = new Date();
+  const day = d.getDay(); // 0=日曜
+  d.setDate(d.getDate() + (6 - day));
+  return toDateString(d);
+}
+
 function getMonthStart() {
   const d = new Date();
   d.setDate(1);
@@ -205,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('weekBtn').addEventListener('click', () => {
     fromInput.value = getWeekStart();
-    toInput.value = getToday();
+    toInput.value = getWeekEnd();
     applyFilter.click();
   });
 
