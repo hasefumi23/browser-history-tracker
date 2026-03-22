@@ -191,30 +191,27 @@ document.addEventListener('DOMContentLoaded', () => {
   loadData();
 
   // 適用ボタン
-  document.getElementById('applyFilter').addEventListener('click', loadData);
+  const applyFilter = document.getElementById('applyFilter');
+  applyFilter.addEventListener('click', loadData);
 
-  // 日付変更で即時反映
-  fromInput.addEventListener('change', loadData);
-  toInput.addEventListener('change', loadData);
-
-  // クイック選択
+  // クイック選択（両日付を設定してから適用ボタンを実行）
   document.getElementById('todayBtn').addEventListener('click', () => {
     const t = getToday();
     fromInput.value = t;
     toInput.value = t;
-    loadData();
+    applyFilter.click();
   });
 
   document.getElementById('weekBtn').addEventListener('click', () => {
     fromInput.value = getWeekStart();
     toInput.value = getToday();
-    loadData();
+    applyFilter.click();
   });
 
   document.getElementById('monthBtn').addEventListener('click', () => {
     fromInput.value = getMonthStart();
     toInput.value = getToday();
-    loadData();
+    applyFilter.click();
   });
 
   // ビュー切り替えタブ
