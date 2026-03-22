@@ -90,12 +90,11 @@ function renderTable(rows, isDomainView) {
   table.classList.remove('hidden');
   emptyState.classList.add('hidden');
 
-  const maxDuration = rows[0].totalDuration;
   const fragment = document.createDocumentFragment();
 
   rows.forEach((row, index) => {
     const tr = document.createElement('tr');
-    const barWidth = maxDuration > 0 ? ((row.totalDuration / maxDuration) * 100).toFixed(1) : 0;
+    const barWidth = totalDuration > 0 ? ((row.totalDuration / totalDuration) * 100).toFixed(1) : 0;
 
     const urlHtml = isDomainView
       ? `<span class="url-text">${escapeHtml(row.domain)}</span>`
@@ -107,8 +106,11 @@ function renderTable(rows, isDomainView) {
       <td class="col-visits">${row.visits}</td>
       <td class="col-time">${formatDuration(row.totalDuration)}</td>
       <td class="col-bar bar-cell">
-        <div class="bar-track">
-          <div class="bar-fill" style="width: ${barWidth}%"></div>
+        <div class="bar-wrapper">
+          <span class="bar-label">${barWidth}%</span>
+          <div class="bar-track" title="${barWidth}%">
+            <div class="bar-fill" style="width: ${barWidth}%"></div>
+          </div>
         </div>
       </td>
     `;
@@ -118,6 +120,7 @@ function renderTable(rows, isDomainView) {
   tbody.innerHTML = '';
   tbody.appendChild(fragment);
 }
+
 
 function escapeHtml(str) {
   return str
