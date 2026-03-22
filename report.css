@@ -1,0 +1,272 @@
+/* ============================================================
+   リセット・基本設定
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: #1a1a1a;
+  background: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   ヘッダー
+   ============================================================ */
+header {
+  background: #4a90e2;
+  color: #fff;
+  padding: 16px 24px;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================================
+   メインコンテンツ
+   ============================================================ */
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* ============================================================
+   コントロール（日付選択）
+   ============================================================ */
+.controls {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-range label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #555;
+}
+
+.date-range input[type="date"] {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 13px;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.date-range input[type="date"]:focus {
+  outline: none;
+  border-color: #4a90e2;
+}
+
+.quick-select {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* ============================================================
+   ボタン
+   ============================================================ */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 13px;
+  transition: background 0.15s, color 0.15s;
+}
+
+#applyFilter {
+  background: #4a90e2;
+  color: #fff;
+  font-weight: 500;
+}
+
+#applyFilter:hover {
+  background: #357abd;
+}
+
+.quick-select button {
+  background: #f0f0f0;
+  color: #444;
+}
+
+.quick-select button:hover {
+  background: #ddd;
+}
+
+/* ============================================================
+   ビュー切り替えタブ
+   ============================================================ */
+.view-toggle {
+  display: flex;
+  gap: 0;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.tab-btn {
+  background: none;
+  color: #666;
+  padding: 8px 20px;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-size: 14px;
+}
+
+.tab-btn:hover {
+  color: #4a90e2;
+}
+
+.tab-btn.active {
+  color: #4a90e2;
+  border-bottom-color: #4a90e2;
+  font-weight: 600;
+}
+
+/* ============================================================
+   サマリー
+   ============================================================ */
+.summary {
+  display: flex;
+  gap: 20px;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+/* ============================================================
+   テーブル
+   ============================================================ */
+.results {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: #fafafa;
+  border-bottom: 2px solid #e0e0e0;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-bottom: 1px solid #f0f0f0;
+  transition: background 0.1s;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background: #fafafa;
+}
+
+tbody tr:hover {
+  background: #eef4fd;
+}
+
+tbody td {
+  padding: 10px 12px;
+  vertical-align: middle;
+}
+
+/* 列幅 */
+.col-rank  { width: 40px; text-align: center; color: #aaa; font-size: 12px; }
+.col-url   { min-width: 200px; max-width: 500px; }
+.col-visits { width: 80px; text-align: right; }
+.col-time  { width: 110px; text-align: right; font-family: 'SFMono-Regular', Consolas, monospace; }
+.col-bar   { width: 150px; }
+
+/* URLセル */
+.url-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 480px;
+  color: #1a73e8;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.url-text:hover {
+  text-decoration: underline;
+}
+
+/* 相対バー */
+.bar-cell {
+  padding: 10px 12px;
+}
+
+.bar-track {
+  background: #f0f0f0;
+  border-radius: 3px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  background: #4a90e2;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+/* 空状態 */
+#emptyState {
+  text-align: center;
+  color: #aaa;
+  padding: 40px;
+  font-size: 14px;
+}
+
+/* ユーティリティ */
+.hidden {
+  display: none;
+}

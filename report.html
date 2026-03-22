@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>閲覧履歴レポート</title>
+  <link rel="stylesheet" href="report.css">
+</head>
+<body>
+  <header>
+    <h1>閲覧履歴レポート</h1>
+  </header>
+
+  <main>
+    <!-- 検索条件 -->
+    <section class="controls">
+      <div class="date-range">
+        <label>
+          開始:
+          <input type="date" id="dateFrom">
+        </label>
+        <label>
+          終了:
+          <input type="date" id="dateTo">
+        </label>
+        <button id="applyFilter">適用</button>
+      </div>
+      <div class="quick-select">
+        <button id="todayBtn">今日</button>
+        <button id="weekBtn">今週</button>
+        <button id="monthBtn">今月</button>
+      </div>
+    </section>
+
+    <!-- ビュー切り替え -->
+    <section class="view-toggle">
+      <button class="tab-btn active" data-view="url">URLごと</button>
+      <button class="tab-btn" data-view="domain">ドメインごと</button>
+    </section>
+
+    <!-- サマリー -->
+    <section class="summary" id="summary">
+      <span id="totalEntries">0 件</span>
+      <span id="totalTime">合計: 0秒</span>
+    </section>
+
+    <!-- テーブル -->
+    <section class="results">
+      <div class="table-wrapper">
+        <table id="resultsTable">
+          <thead>
+            <tr>
+              <th class="col-rank">#</th>
+              <th class="col-url">URL / ドメイン</th>
+              <th class="col-visits">訪問回数</th>
+              <th class="col-time">合計時間</th>
+              <th class="col-bar">割合</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="hidden">この期間のデータはありません。</p>
+    </section>
+  </main>
+
+  <script src="report.js"></script>
+</body>
+</html>
