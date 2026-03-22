@@ -135,7 +135,8 @@ function escapeAttr(str) {
 // メインロジック
 // ============================================================
 
-let currentView = 'url'; // 'url' | 'domain'
+const VIEW_STORAGE_KEY = 'bht_report_view';
+let currentView = localStorage.getItem(VIEW_STORAGE_KEY) || 'url';
 let allEntries = [];
 
 async function loadData() {
@@ -214,12 +215,19 @@ document.addEventListener('DOMContentLoaded', () => {
     applyFilter.click();
   });
 
-  // ビュー切り替えタブ
+  // ビュー切り替えタブ（選択状態を localStorage に保存）
   document.querySelectorAll('.tab-btn').forEach((btn) => {
+    // 初期表示: 保存済みのタブを active にする
+    if (btn.dataset.view === currentView) {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
     btn.addEventListener('click', () => {
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       currentView = btn.dataset.view;
+      localStorage.setItem(VIEW_STORAGE_KEY, currentView);
       renderCurrentView(fromInput.value, toInput.value);
     });
   });
